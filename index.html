@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" id="ati-167" sizes="167x167" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23241245'/><stop offset='1' stop-color='%2307070d'/></linearGradient><linearGradient id='f' x1='0.5' y1='1' x2='0.5' y2='0'><stop offset='0' stop-color='%23ff2d55'/><stop offset='0.4' stop-color='%23ff5e3a'/><stop offset='0.75' stop-color='%23ffd24d'/><stop offset='1' stop-color='%23fff5b8'/></linearGradient><radialGradient id='c' cx='0.5' cy='0.78' r='0.32'><stop offset='0' stop-color='%23ffffff'/><stop offset='0.5' stop-color='%23fff5b8'/><stop offset='1' stop-color='%23ffd24d' stop-opacity='0'/></radialGradient></defs><rect width='180' height='180' rx='40' fill='url(%23b)'/><path d='M90 22 C 70 42, 50 67, 48 97 C 46 117, 62 130, 56 150 C 52 162, 72 170, 90 170 C 122 170, 140 152, 140 122 C 140 96, 124 78, 120 60 C 118 42, 102 28, 98 24 C 94 20, 92 20, 90 22 Z' fill='url(%23f)' stroke='rgba(0,0,0,0.35)' stroke-width='2.5'/><path d='M98 62 C 84 80, 72 102, 78 124 C 82 134, 92 138, 86 152 C 82 162, 102 166, 112 156 C 124 142, 126 122, 120 102 C 114 82, 102 68, 98 62 Z' fill='%23ffd966' opacity='0.9'/><ellipse cx='94' cy='132' rx='14' ry='26' fill='url(%23c)'/></svg>">
 <link rel="icon" id="ati-fav" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23241245'/><stop offset='1' stop-color='%2307070d'/></linearGradient><linearGradient id='f' x1='0.5' y1='1' x2='0.5' y2='0'><stop offset='0' stop-color='%23ff2d55'/><stop offset='0.4' stop-color='%23ff5e3a'/><stop offset='0.75' stop-color='%23ffd24d'/><stop offset='1' stop-color='%23fff5b8'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23b)'/><path d='M90 22 C 70 42, 50 67, 48 97 C 46 117, 62 130, 56 150 C 52 162, 72 170, 90 170 C 122 170, 140 152, 140 122 C 140 96, 124 78, 120 60 C 118 42, 102 28, 98 24 C 94 20, 92 20, 90 22 Z' fill='url(%23f)' stroke='rgba(0,0,0,0.35)' stroke-width='2.5'/><path d='M98 62 C 84 80, 72 102, 78 124 C 82 134, 92 138, 86 152 C 82 162, 102 166, 112 156 C 124 142, 126 122, 120 102 C 114 82, 102 68, 98 62 Z' fill='%23ffd966' opacity='0.9'/></svg>">
 <link rel="manifest" id="ati-mani">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <title>Grit — Daily Strength</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -333,6 +334,62 @@ button,input,textarea,select{font-family:inherit;}
 @keyframes fireShake{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
 @keyframes dotPop{0%,100%{transform:scale(.7);opacity:.5;}50%{transform:scale(1);opacity:1;}}
 @keyframes numBump{0%{transform:scale(1);}40%{transform:scale(1.32);color:var(--accent);}100%{transform:scale(1);}}
+
+/* === Auth + Leaderboards === */
+.gr-login-ov{position:fixed;inset:0;background:rgba(7,7,13,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:calc(var(--st) + 50px) 24px 40px;}
+.gr-login-ov.show{display:flex;}
+.gr-login-hero{font-size:78px;line-height:1;margin-bottom:14px;animation:flex 2s ease-in-out infinite;}
+.gr-login-title{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:.9;text-align:center;margin-bottom:8px;background:linear-gradient(160deg,#fff,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;}
+.gr-login-tag{font-size:13px;font-weight:600;color:var(--t1);text-align:center;margin-bottom:24px;line-height:1.6;max-width:300px;}
+.gr-tabs{display:flex;width:100%;max-width:340px;background:var(--surf2);border:1.5px solid var(--brd);border-radius:14px;padding:4px;margin-bottom:14px;}
+.gr-tab{flex:1;height:38px;border:none;background:transparent;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border-radius:10px;cursor:pointer;font-family:inherit;}
+.gr-tab.on{background:var(--accent);color:#fff;}
+.gr-input{width:100%;max-width:340px;height:50px;background:var(--surf2);border:1.5px solid var(--brd);border-radius:13px;color:var(--t0);font-size:15px;font-weight:600;padding:0 16px;margin-bottom:10px;outline:none;font-family:inherit;}
+.gr-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentA);}
+.gr-go{width:100%;max-width:340px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:14px;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;cursor:pointer;margin-top:6px;box-shadow:0 6px 20px rgba(255,45,85,.4);}
+.gr-go:active{transform:scale(.97);}
+.gr-or{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin:14px 0;color:var(--t2);font-size:11px;font-weight:800;letter-spacing:1px;}
+.gr-or::before,.gr-or::after{content:'';flex:1;height:1px;background:var(--brd);}
+.gr-google{width:100%;max-width:340px;height:50px;background:#fff;border:none;border-radius:13px;color:#1a1a1a;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;}
+.gr-google:active{transform:scale(.97);}
+.gr-skip{margin-top:18px;background:none;border:none;color:var(--t2);font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer;font-family:inherit;}
+.gr-msg{font-size:12px;color:var(--red);font-weight:600;text-align:center;margin-top:10px;min-height:18px;max-width:340px;line-height:1.4;}
+.gr-msg.ok{color:var(--green);}
+.gr-acct{padding:0 0 14px;}
+.gr-acct-card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r-md);padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.gr-acct-info{flex:1;min-width:0;}
+.gr-acct-name{font-size:13px;font-weight:700;color:var(--t0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gr-acct-sub{font-size:11px;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gr-acct-btn{background:var(--surf2);border:1px solid var(--brd);border-radius:9px;color:var(--t0);font-size:11px;font-weight:800;padding:6px 10px;cursor:pointer;text-transform:uppercase;letter-spacing:.4px;font-family:inherit;flex-shrink:0;}
+.lb-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;}
+.lb-act{height:54px;border-radius:14px;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;}
+.lb-act:active{transform:scale(.96);}
+.lb-act-join{background:var(--surf2);border:1.5px solid var(--brd);color:var(--t0);}
+.lb-act-create{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 18px rgba(255,45,85,.4);}
+.lb-card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r-md);padding:14px 16px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .15s,transform .1s;}
+.lb-card:active{transform:scale(.99);border-color:var(--accent);}
+.lb-card-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--t0);}
+.lb-card-code{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--accent);}
+.lb-back{background:none;border:none;color:var(--t1);font-size:13px;font-weight:700;cursor:pointer;padding:6px 0;margin-bottom:8px;font-family:inherit;}
+.lb-name-big{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;margin-bottom:6px;color:var(--t0);}
+.lb-meta{font-size:12px;color:var(--t1);font-weight:600;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.lb-meta b{color:var(--accent);font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;font-weight:400;}
+.lb-sort{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;}
+.lb-sortbtn{flex:1;min-width:0;height:30px;background:var(--surf2);border:1px solid var(--brd);border-radius:8px;color:var(--t1);font-size:9.5px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;padding:0 4px;font-family:inherit;}
+.lb-sortbtn.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.lb-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.lb-row{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:10px 14px;}
+.lb-row.me{border-color:var(--accent);background:rgba(255,94,58,.08);}
+.lb-rank{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--t1);width:28px;flex-shrink:0;text-align:center;}
+.lb-rows>.lb-row:nth-child(1) .lb-rank{color:var(--gold);}
+.lb-row-name{flex:1;font-size:13px;font-weight:700;color:var(--t0);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lb-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);}
+.lb-empty{text-align:center;padding:30px 20px;}
+.lb-empty-ic{font-size:48px;margin-bottom:8px;}
+.lb-empty-t{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:var(--t0);margin-bottom:6px;}
+.lb-empty-s{font-size:12px;color:var(--t1);font-weight:600;line-height:1.5;max-width:280px;margin:0 auto;}
+.gr-btn{height:32px;padding:0 12px;border-radius:9px;border:1.5px solid var(--brd);background:var(--surf2);color:var(--t0);font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;font-family:inherit;}
+.gr-btn:active{transform:scale(.95);}
 </style>
 </head>
 <body>
@@ -357,10 +414,17 @@ button,input,textarea,select{font-family:inherit;}
 <div id="app">
 <div id="pg-today" class="page active"></div>
 <div id="pg-progress" class="page"></div>
+<div id="pg-leaderboards" class="page">
+<div class="wrap">
+<div class="pg-head"><div class="pg-title">BOARDS</div><div class="pg-sub">Compete with up to 15 friends per board.</div></div>
+<div id="lb-content"></div>
+</div>
+</div>
 <div id="pg-settings" class="page"></div>
 <nav id="nav">
 <button class="nb active" data-pg="today" onclick="goPage('today')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>Today</span><div class="nb-pip"></div></button>
 <button class="nb" data-pg="progress" onclick="goPage('progress')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg><span>Progress</span><div class="nb-pip"></div></button>
+<button class="nb" data-pg="leaderboards" onclick="goPage('leaderboards')"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6m12 0h1.5a2.5 2.5 0 0 1 0 5H18M6 4h12v6a6 6 0 0 1-12 0zM10 22h4M12 17v5"></path></svg><span>Boards</span><div class="nb-pip"></div></button>
 <button class="nb" data-pg="settings" onclick="goPage('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Settings</span><div class="nb-pip"></div></button>
 </nav>
 </div>
@@ -369,6 +433,25 @@ button,input,textarea,select{font-family:inherit;}
 <canvas id="share-canvas" style="display:none"></canvas>
 <div id="toast"></div>
 <input type="file" id="import-file" accept="application/json,.json" style="display:none">
+
+<div class="gr-login-ov" id="gr-login-ov">
+<div class="gr-login-hero">🔥</div>
+<div class="gr-login-title">GRIT</div>
+<div class="gr-login-tag">Sign in to sync across devices and compete with friends.</div>
+<div class="gr-tabs">
+<button class="gr-tab on" id="gr-tab-in" onclick="grSwitch('in')">Sign in</button>
+<button class="gr-tab" id="gr-tab-up" onclick="grSwitch('up')">Sign up</button>
+</div>
+<input type="email" id="gr-email" class="gr-input" placeholder="Email" autocomplete="email">
+<input type="password" id="gr-pass" class="gr-input" placeholder="Password" autocomplete="current-password">
+<button class="gr-go" id="gr-submit" data-mode="in" onclick="grSubmit()">SIGN IN</button>
+<div class="gr-or">OR</div>
+<button class="gr-google" onclick="grGoogle()"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M21.35 11.1H12v2.92h5.35c-.23 1.5-1.7 4.4-5.35 4.4-3.22 0-5.85-2.66-5.85-5.94S8.78 6.54 12 6.54c1.84 0 3.07.78 3.77 1.45l2.57-2.48C16.7 4.04 14.55 3 12 3 6.98 3 3 6.98 3 12s3.98 9 9 9c5.2 0 8.64-3.65 8.64-8.78 0-.6-.06-1.05-.14-1.42z"/></svg> Continue with Google</button>
+<div class="gr-msg" id="gr-msg"></div>
+</div>
+
+<div class="modal-ov" id="modal-bcreate"><div class="modal-box"><div class="modal-title">Create Board</div><div class="modal-text">Name your leaderboard. Up to 15 friends per board. You’ll get a code to share.</div><input id="bcreate-name" class="modal-input" placeholder="The Squad" maxlength="40"><div class="modal-btns"><button class="mbtn cancel" onclick="closeModal('modal-bcreate')">Cancel</button><button class="mbtn primary" onclick="grBoardCreate()">Create</button></div></div></div>
+<div class="modal-ov" id="modal-bjoin"><div class="modal-box"><div class="modal-title">Join Board</div><div class="modal-text">Enter the 6-letter invite code from your friend.</div><input id="bjoin-code" class="modal-input" placeholder="ABC123" maxlength="6" style="text-transform:uppercase;text-align:center;letter-spacing:4px;font-family:'Bebas Neue',sans-serif;font-size:24px"><div class="modal-btns"><button class="mbtn cancel" onclick="closeModal('modal-bjoin')">Cancel</button><button class="mbtn primary" onclick="grBoardJoin()">Join</button></div></div></div>
 
 <div class="modal-ov" id="modal-reset"><div class="modal-box"><div class="modal-title">Reset Everything?</div><div class="modal-text">All workouts, streaks, XP, freezes, boxes, and unlocks will be deleted. This cannot be undone.</div><div class="modal-btns"><button class="mbtn cancel" onclick="closeModal('modal-reset')">Cancel</button><button class="mbtn danger" onclick="doReset()">Delete</button></div></div></div>
 
@@ -671,6 +754,397 @@ document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closes
     }catch(e){}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setHomeIcon);else setHomeIcon();
+})();
+</script>
+<script>
+// === Auth + Cloud Sync + Leaderboards (string-concat only, no template literals) ===
+(function(){
+var SB_URL = 'https://wcenoemrluscekayojrp.supabase.co';
+var SB_KEY = 'sb_publishable_3ER4bR1P67pK-r7ikvCQfw_4oGpX_KH';
+var sb = null, gUser = null, gOpenId = null, gSortKey = 'today_xp', gSyncTimer = null;
+
+function sbInit(){
+  if(!sb && window.supabase){
+    sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true,autoRefreshToken:true}});
+  }
+  return sb;
+}
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function showLogin(){var el=document.getElementById('gr-login-ov');if(el)el.classList.add('show');}
+function hideLogin(){var el=document.getElementById('gr-login-ov');if(el)el.classList.remove('show');}
+
+window.grSwitch = function(m){
+  var ti=document.getElementById('gr-tab-in'),tu=document.getElementById('gr-tab-up'),s=document.getElementById('gr-submit'),p=document.getElementById('gr-pass'),msg=document.getElementById('gr-msg');
+  if(!ti||!tu||!s)return;
+  ti.classList.toggle('on', m==='in');
+  tu.classList.toggle('on', m==='up');
+  s.textContent = (m==='in') ? 'SIGN IN' : 'CREATE ACCOUNT';
+  s.dataset.mode = m;
+  if(p) p.autocomplete = (m==='in') ? 'current-password' : 'new-password';
+  if(msg){msg.textContent=''; msg.classList.remove('ok');}
+};
+
+window.grSubmit = async function(){
+  var s=document.getElementById('gr-submit');
+  var mode = (s && s.dataset.mode) || 'in';
+  var email = (document.getElementById('gr-email').value||'').trim();
+  var pass = document.getElementById('gr-pass').value || '';
+  var msg = document.getElementById('gr-msg');
+  msg.classList.remove('ok'); msg.textContent='';
+  if(!email || !pass){msg.textContent='Email and password required'; return;}
+  sbInit();
+  if(!sb){msg.textContent='Loading...'; setTimeout(function(){window.grSubmit();}, 300); return;}
+  try{
+    var res;
+    if(mode==='up'){
+      res = await sb.auth.signUp({email:email, password:pass});
+    }else{
+      res = await sb.auth.signInWithPassword({email:email, password:pass});
+    }
+    if(res.error) throw res.error;
+    if(mode==='up' && (!res.data || !res.data.session)){
+      msg.classList.add('ok');
+      msg.textContent='Account created! You can sign in now.';
+      window.grSwitch('in');
+    }
+  }catch(e){
+    msg.textContent = (e && e.message) ? e.message : 'Sign-in failed';
+  }
+};
+
+window.grGoogle = async function(){
+  sbInit();
+  if(!sb){return;}
+  try{
+    await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: window.location.href}});
+  }catch(e){
+    var msg=document.getElementById('gr-msg');
+    if(msg) msg.textContent = (e && e.message) ? e.message : 'Google sign-in failed';
+  }
+};
+
+window.grShowLogin = function(){showLogin();};
+
+window.grSignOut = async function(){
+  if(sb){try{await sb.auth.signOut();}catch(e){}}
+  gUser = null;
+  if(gSyncTimer){clearInterval(gSyncTimer); gSyncTimer=null;}
+  showLogin();
+  if(document.getElementById('pg-leaderboards') && document.getElementById('pg-leaderboards').classList.contains('active')){
+    grRenderLB();
+  }
+};
+
+// Compute streaks from local data
+function computeStreaks(d){
+  var today = new Date().toISOString().slice(0,10);
+  var cs = 0, ls = 0;
+  if(!d || !d.startDate) return {cs:0, ls:0};
+  function dec(s){var dd=new Date(s+'T00:00:00');dd.setDate(dd.getDate()-1);return dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');}
+  function inc(s){var dd=new Date(s+'T00:00:00');dd.setDate(dd.getDate()+1);return dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');}
+  var dt = today;
+  while(dt >= d.startDate){
+    var w = (d.workouts||{})[dt];
+    if(w && w.completed){cs++;}
+    else if(dt !== today){break;}
+    dt = dec(dt);
+  }
+  var dt2 = d.startDate, run = 0;
+  while(dt2 <= today){
+    var w2 = (d.workouts||{})[dt2];
+    if(w2 && w2.completed){run++; if(run>ls) ls=run;} else {run=0;}
+    dt2 = inc(dt2);
+  }
+  return {cs:cs, ls:ls};
+}
+
+async function syncUp(){
+  if(!sb || !gUser) return;
+  try{
+    var raw = localStorage.getItem('grit_v2');
+    var d = raw ? JSON.parse(raw) : null;
+    if(!d) return;
+    var today = new Date().toISOString().slice(0,10);
+    var w = (d.workouts && d.workouts[today]) || {};
+    var reps = (w.pullups||0) + (w.pushups||0) + (w.situps||0);
+    var plank = w.plank || 0;
+    var todayXp = reps*2 + Math.floor(plank/5);
+    var st = computeStreaks(d);
+    var totalXp = d.xp || 0;
+    var dispName = d.name || gUser.email || 'Athlete';
+    var fire = (d.settings && d.settings.fire) || '🔥';
+    var flame = (d.settings && d.settings.flame) || 'classic';
+    await sb.from('profiles').upsert({
+      user_id: gUser.id,
+      display_name: dispName,
+      fire_emoji: fire,
+      flame_style: flame,
+      total_xp: totalXp,
+      current_streak: st.cs,
+      longest_streak: st.ls,
+      today_xp: todayXp,
+      today_reps: reps,
+      last_active_date: today,
+      updated_at: new Date().toISOString()
+    });
+    if(reps || plank){
+      await sb.from('workouts').upsert({
+        user_id: gUser.id, date: today,
+        pullups: w.pullups||0, pushups: w.pushups||0, situps: w.situps||0, plank: plank,
+        completed: !!w.completed, xp_earned: todayXp,
+        updated_at: new Date().toISOString()
+      });
+    }
+  }catch(e){console.warn('syncUp', e);}
+}
+async function syncDown(){
+  if(!sb || !gUser) return;
+  try{
+    var r = await sb.from('profiles').select('*').eq('user_id', gUser.id).maybeSingle();
+    if(r && r.data){
+      var raw = localStorage.getItem('grit_v2');
+      var d = raw ? JSON.parse(raw) : {};
+      if(!d.name && r.data.display_name) d.name = r.data.display_name;
+      localStorage.setItem('grit_v2', JSON.stringify(d));
+    }
+  }catch(e){console.warn('syncDown', e);}
+}
+
+function genCode(){
+  var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+  for(var i=0;i<6;i++) s += a.charAt(Math.floor(Math.random()*a.length));
+  return s;
+}
+
+window.grOpenJoin = function(){
+  if(!gUser){alert('Sign in first to join leaderboards.'); showLogin(); return;}
+  document.getElementById('modal-bjoin').classList.add('show');
+};
+window.grOpenCreate = function(){
+  if(!gUser){alert('Sign in first to create leaderboards.'); showLogin(); return;}
+  document.getElementById('modal-bcreate').classList.add('show');
+};
+window.grBoardCreate = async function(){
+  if(!sb || !gUser){alert('Sign in first'); return;}
+  var name = (document.getElementById('bcreate-name').value||'').trim();
+  if(!name) return;
+  var code = genCode();
+  var r = await sb.from('leaderboards').insert({name:name, invite_code:code, owner_id:gUser.id}).select().single();
+  if(r.error){alert(r.error.message); return;}
+  await sb.from('leaderboard_members').insert({leaderboard_id:r.data.id, user_id:gUser.id});
+  document.getElementById('modal-bcreate').classList.remove('show');
+  document.getElementById('bcreate-name').value = '';
+  gOpenId = r.data.id;
+  grRenderLB();
+};
+window.grBoardJoin = async function(){
+  if(!sb || !gUser){alert('Sign in first'); return;}
+  var code = (document.getElementById('bjoin-code').value||'').trim().toUpperCase();
+  if(!code) return;
+  var r = await sb.from('leaderboards').select('*').eq('invite_code', code).maybeSingle();
+  if(r.error || !r.data){alert('Invalid code'); return;}
+  var r2 = await sb.from('leaderboard_members').insert({leaderboard_id:r.data.id, user_id:gUser.id});
+  if(r2.error && !/duplicate|unique/i.test(r2.error.message||'')){alert(r2.error.message); return;}
+  document.getElementById('modal-bjoin').classList.remove('show');
+  document.getElementById('bjoin-code').value = '';
+  gOpenId = r.data.id;
+  grRenderLB();
+};
+window.grBoardLeave = async function(id){
+  if(!confirm('Leave this leaderboard?')) return;
+  await sb.from('leaderboard_members').delete().eq('leaderboard_id', id).eq('user_id', gUser.id);
+  gOpenId = null;
+  grRenderLB();
+};
+window.grBoardOpen = function(id){gOpenId = id; grRenderLB();};
+window.grBoardBack = function(){gOpenId = null; grRenderLB();};
+window.grBoardSort = function(k){gSortKey = k; grRenderLB();};
+window.grBoardShare = async function(code){
+  try{await navigator.clipboard.writeText(code); alert('Code copied: '+code);}
+  catch(e){prompt('Invite code:', code);}
+};
+
+async function grRenderLB(){
+  var el = document.getElementById('lb-content');
+  if(!el) return;
+  var acct = '';
+  if(gUser){
+    var dispName = (window.D && window.D.name) ? window.D.name : (gUser.email || 'Athlete');
+    acct = '<div class="gr-acct"><div class="gr-acct-card">' +
+      '<div style="font-size:24px">🔥</div>' +
+      '<div class="gr-acct-info"><div class="gr-acct-name">' + esc(dispName) + '</div>' +
+      '<div class="gr-acct-sub">' + esc(gUser.email||'Signed in') + '</div></div>' +
+      '<button class="gr-acct-btn" onclick="grSignOut()">Sign out</button>' +
+      '</div></div>';
+  }else{
+    acct = '<div class="gr-acct"><div class="gr-acct-card">' +
+      '<div style="font-size:24px">🔒</div>' +
+      '<div class="gr-acct-info"><div class="gr-acct-name">Not signed in</div>' +
+      '<div class="gr-acct-sub">Sign in to compete</div></div>' +
+      '<button class="gr-acct-btn" style="background:var(--accent);border-color:var(--accent);color:#fff" onclick="grShowLogin()">Sign in</button>' +
+      '</div></div>';
+  }
+  if(!gUser){
+    el.innerHTML = acct +
+      '<div class="lb-empty"><div class="lb-empty-ic">🏆</div>' +
+      '<div class="lb-empty-t">SIGN IN TO COMPETE</div>' +
+      '<div class="lb-empty-s">Create or join leaderboards with up to 15 friends. See who has the highest XP, longest streak, and most reps each day.</div></div>';
+    return;
+  }
+  if(gOpenId){
+    var lbR = await sb.from('leaderboards').select('*').eq('id', gOpenId).maybeSingle();
+    if(!lbR.data){gOpenId = null; return grRenderLB();}
+    var lb = lbR.data;
+    var mR = await sb.from('leaderboard_members').select('user_id').eq('leaderboard_id', gOpenId);
+    var ids = (mR.data||[]).map(function(m){return m.user_id;});
+    var pR = ids.length ? await sb.from('profiles').select('*').in('user_id', ids) : {data:[]};
+    var profs = (pR && pR.data) ? pR.data : [];
+    var sorted = profs.slice().sort(function(a,b){return (b[gSortKey]||0) - (a[gSortKey]||0);});
+    var labels = {today_xp:'Today XP', current_streak:'Streak', total_xp:'Total XP', today_reps:'Today Reps'};
+    var sortKeys = ['today_xp','current_streak','total_xp','today_reps'];
+    var h = acct;
+    h += '<button class="lb-back" onclick="grBoardBack()">← Back to boards</button>';
+    h += '<div class="lb-name-big">' + esc(lb.name) + '</div>';
+    h += '<div class="lb-meta">Code: <b>' + esc(lb.invite_code) + '</b> · ' + profs.length + '/15 members ';
+    h += '<button class="gr-btn" onclick="grBoardShare(\'' + esc(lb.invite_code) + '\')">Share</button></div>';
+    h += '<div class="lb-sort">';
+    for(var i=0;i<sortKeys.length;i++){
+      var k = sortKeys[i];
+      h += '<button class="lb-sortbtn' + (gSortKey===k?' on':'') + '" onclick="grBoardSort(\'' + k + '\')">' + labels[k] + '</button>';
+    }
+    h += '</div><div class="lb-rows">';
+    if(sorted.length === 0){
+      h += '<div class="lb-empty-s" style="padding:14px 0">No members yet — share the code above to invite friends.</div>';
+    }
+    for(var j=0;j<sorted.length;j++){
+      var p = sorted[j];
+      var me = p.user_id === gUser.id;
+      h += '<div class="lb-row' + (me?' me':'') + '"><div class="lb-rank">' + (j+1) + '</div>';
+      h += '<div class="lb-row-name">' + esc(p.fire_emoji||'🔥') + '  ' + esc(p.display_name||'Anon') + '</div>';
+      h += '<div class="lb-val">' + (p[gSortKey]||0) + '</div></div>';
+    }
+    h += '</div>';
+    if(lb.owner_id !== gUser.id){
+      h += '<div style="margin-top:12px;text-align:center"><button class="gr-btn" onclick="grBoardLeave(\'' + lb.id + '\')">Leave board</button></div>';
+    }
+    el.innerHTML = h;
+  }else{
+    var mR = await sb.from('leaderboard_members').select('leaderboard_id').eq('user_id', gUser.id);
+    var ids = (mR.data||[]).map(function(m){return m.leaderboard_id;});
+    var h = acct;
+    h += '<div class="lb-actions">';
+    h += '<button class="lb-act lb-act-join" onclick="grOpenJoin()">JOIN</button>';
+    h += '<button class="lb-act lb-act-create" onclick="grOpenCreate()">CREATE</button>';
+    h += '</div>';
+    if(!ids.length){
+      h += '<div class="lb-empty"><div class="lb-empty-ic">🏆</div>' +
+           '<div class="lb-empty-t">NO BOARDS YET</div>' +
+           '<div class="lb-empty-s">Create one and share the 6-letter code with friends, or join with a code they share.</div></div>';
+    }else{
+      var lR = await sb.from('leaderboards').select('*').in('id', ids);
+      var lbs = (lR && lR.data) ? lR.data : [];
+      h += '<div>';
+      for(var i=0;i<lbs.length;i++){
+        h += '<div class="lb-card" onclick="grBoardOpen(\'' + lbs[i].id + '\')">';
+        h += '<div class="lb-card-name">' + esc(lbs[i].name) + '</div>';
+        h += '<div class="lb-card-code">' + esc(lbs[i].invite_code) + '</div></div>';
+      }
+      h += '</div>';
+    }
+    el.innerHTML = h;
+  }
+}
+window.grRenderLB = grRenderLB;
+
+function patchGoPage(){
+  if(window.__gr_patched) return;
+  var orig = window.goPage;
+  if(typeof orig !== 'function'){setTimeout(patchGoPage, 300); return;}
+  window.goPage = function(p){
+    if(p === 'leaderboards'){
+      var pages = document.querySelectorAll('.page');
+      for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+      var nbs = document.querySelectorAll('.nb');
+      for(var j=0;j<nbs.length;j++) nbs[j].classList.remove('active');
+      var pg = document.getElementById('pg-leaderboards');
+      if(pg) pg.classList.add('active');
+      var nb = document.querySelector('.nb[data-pg="leaderboards"]');
+      if(nb) nb.classList.add('active');
+      window.curPage = 'leaderboards';
+      grRenderLB();
+      return;
+    }
+    return orig.apply(this, arguments);
+  };
+  window.__gr_patched = true;
+}
+
+function patchSave(){
+  if(window.__gr_save_patched) return;
+  var orig = window.save;
+  if(typeof orig !== 'function'){setTimeout(patchSave, 300); return;}
+  window.save = function(){
+    var r = orig.apply(this, arguments);
+    if(gUser){syncUp();}
+    return r;
+  };
+  window.__gr_save_patched = true;
+}
+
+async function boot(){
+  // Show login immediately so it's visible even before Supabase loads
+  showLogin();
+  // Wait for Supabase SDK to load (up to 10s)
+  var tries = 0;
+  while(!window.supabase && tries < 50){
+    await new Promise(function(r){setTimeout(r, 200);});
+    tries++;
+  }
+  sbInit();
+  if(!sb){
+    var msg = document.getElementById('gr-msg');
+    if(msg) msg.textContent = 'Could not load auth library. Check your internet and reload.';
+    return;
+  }
+  try{
+    var sess = await sb.auth.getSession();
+    if(sess && sess.data && sess.data.session){
+      gUser = sess.data.session.user;
+      hideLogin();
+      await syncDown();
+      syncUp();
+      if(gSyncTimer) clearInterval(gSyncTimer);
+      gSyncTimer = setInterval(syncUp, 60000);
+    }
+  }catch(e){console.warn('boot getSession', e);}
+  try{
+    sb.auth.onAuthStateChange(function(evt, sess){
+      if(sess && sess.user){
+        if(!gUser){
+          gUser = sess.user;
+          hideLogin();
+          syncDown().then(function(){
+            syncUp();
+            if(gSyncTimer) clearInterval(gSyncTimer);
+            gSyncTimer = setInterval(syncUp, 60000);
+          });
+        }
+      }
+    });
+  }catch(e){console.warn('boot onAuthStateChange', e);}
+  setTimeout(patchGoPage, 600);
+  setTimeout(patchSave, 800);
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+}else{
+  boot();
+}
 })();
 </script>
 </body>
